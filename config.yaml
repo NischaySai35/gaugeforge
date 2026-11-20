@@ -1,0 +1,12 @@
+# Use any image-capable model available to your account/server.
+models:
+  openai: gpt-4.1-mini
+  gemini: gemini-2.5-flash
+  anthropic: claude-sonnet-4-6
+  open: ""
+# Optional USD rates per million tokens. Use the exact provider:model ID.
+# rates:
+#   openai:your-model:
+#     input: 0.0
+#     output: 0.0
+rates: {}

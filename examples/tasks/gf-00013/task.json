@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00013",
+  "seed": 3353348187813370809,
+  "task_type": "exact_read",
+  "difficulty": 3,
+  "knobs": {
+    "tilt": 0.31,
+    "rotation": 0.25,
+    "glare": 0.35,
+    "blur": 0.28,
+    "low_light": 0.28,
+    "noise": 0.16,
+    "jpeg": 0.18,
+    "occlusion": 0.28,
+    "dirt": 0.22,
+    "low_resolution": 0.28,
+    "distractor": 0.45
+  },
+  "image_path": "gf-00013/image.png",
+  "image_sha256": "61f18770e89cfc25c5477d92287d564d8973d262fffa926570e38b0bc4d5e47e",
+  "question": "What value does the main needle show in MPa? Use the thick dark needle. Reply with ANSWER: <value>, using a number.",
+  "answer": 0.3,
+  "tolerance": 0.02,
+  "unit": "MPa",
+  "full_scale": 1.0,
+  "answer_explanation": "The rendered needle is at 0.3 MPa.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 234.0,
+        "angle_error_deg": 0.0,
+        "final_angle_error_deg": 0.5,
+        "final_contrast": 75.0,
+        "min_tick_spacing_px": 10.29,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 2799611855,
+        "vmin": 0.0,
+        "vmax": 1.0,
+        "major_step": 0.2,
+        "minor_divisions": 5,
+        "unit": "MPa",
+        "label": "PRESSURE",
+        "sweep_deg": 180,
+        "clockwise": true,
+        "red_zone_from": 0.8,
+        "setpoint": null,
+        "maxhold_pointer": null,
+        "needle_value": 0.3,
+        "face_style": "silver",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}

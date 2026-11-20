@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gaugeforge"
+version = "0.1.0"
+description = "A synthetic benchmark for industrial analog-gauge inspection"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "numpy>=1.26,<3", "Pillow>=10,<13", "opencv-python-headless>=4.10,<5",
+    "pydantic>=2.7,<3", "typer>=0.12,<1", "pandas>=2,<4", "plotly>=6,<8",
+    "streamlit>=1.51,<2", "python-dotenv>=1,<2", "PyYAML>=6,<7", "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+api = ["openai>=1.66,<4", "google-genai>=1,<3", "anthropic>=0.49,<1"]
+
+[project.scripts]
+gaugeforge = "gaugeforge.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["gaugeforge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

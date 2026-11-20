@@ -1,0 +1,38 @@
+{
+  "dataset": "..\\tasks",
+  "dataset_id": "f13e998478f44fdd86fbee5cf66bd54d883a5fa2ba83a63c416c41617f72a786",
+  "count": 24,
+  "models": [
+    "mock:rounder",
+    "mock:tilt-sensitive",
+    "mock:ignores-red"
+  ],
+  "skipped": [],
+  "rejection": {
+    "1": {
+      "attempted": 5,
+      "rejected": 0,
+      "rate": 0.0
+    },
+    "2": {
+      "attempted": 5,
+      "rejected": 0,
+      "rate": 0.0
+    },
+    "3": {
+      "attempted": 5,
+      "rejected": 0,
+      "rate": 0.0
+    },
+    "4": {
+      "attempted": 14,
+      "rejected": 9,
+      "rate": 0.6428571428571429
+    },
+    "5": {
+      "attempted": 15,
+      "rejected": 11,
+      "rate": 0.7333333333333333
+    }
+  }
+}

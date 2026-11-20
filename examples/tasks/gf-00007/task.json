@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00007",
+  "seed": 2571945076363154681,
+  "task_type": "exact_read",
+  "difficulty": 2,
+  "knobs": {
+    "tilt": 0.15,
+    "rotation": 0.12,
+    "glare": 0.12,
+    "blur": 0.12,
+    "low_light": 0.12,
+    "noise": 0.08,
+    "jpeg": 0.08,
+    "occlusion": 0.0,
+    "dirt": 0.0,
+    "low_resolution": 0.12,
+    "distractor": 0.0
+  },
+  "image_path": "gf-00007/image.png",
+  "image_sha256": "d8c85c7e820950b1a7df9421196077067911de4a2640dcc8479da870e5108fc2",
+  "question": "What value does the main needle show in bar? Use the thick dark needle. Reply with ANSWER: <value>, using a number.",
+  "answer": 4.9,
+  "tolerance": 0.1,
+  "unit": "bar",
+  "full_scale": 6.0,
+  "answer_explanation": "The rendered needle is at 4.9 bar.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 345.5,
+        "angle_error_deg": 0.5,
+        "final_angle_error_deg": 1.0,
+        "final_contrast": 118.0,
+        "min_tick_spacing_px": 13.56,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 3318585734,
+        "vmin": 0.0,
+        "vmax": 6.0,
+        "major_step": 1.0,
+        "minor_divisions": 5,
+        "unit": "bar",
+        "label": "PRESSURE",
+        "sweep_deg": 240,
+        "clockwise": true,
+        "red_zone_from": 4.0,
+        "setpoint": null,
+        "maxhold_pointer": null,
+        "needle_value": 4.9,
+        "face_style": "white",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}
