@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00062",
+  "seed": 2893065053030981437,
+  "task_type": "red_zone",
+  "difficulty": 2,
+  "knobs": {
+    "tilt": 0.15,
+    "rotation": 0.12,
+    "glare": 0.12,
+    "blur": 0.12,
+    "low_light": 0.12,
+    "noise": 0.08,
+    "jpeg": 0.08,
+    "occlusion": 0.0,
+    "dirt": 0.0,
+    "low_resolution": 0.12,
+    "distractor": 0.0
+  },
+  "image_path": "gf-00062/image.png",
+  "image_sha256": "324ff580ccc60e950d14bc66d348309f455f0a2e305df7b422d84adece149ee9",
+  "question": "Is the main needle in the red danger zone? Use the thick dark needle. Reply with ANSWER: <value>, using YES or NO.",
+  "answer": true,
+  "tolerance": 0.0,
+  "unit": null,
+  "full_scale": null,
+  "answer_explanation": "The needle is at 152 °C. Red starts at 120 °C.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 31.0,
+        "angle_error_deg": 0.5,
+        "final_angle_error_deg": 0.0,
+        "final_contrast": 126.0,
+        "min_tick_spacing_px": 22.84,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 2071795491,
+        "vmin": 0.0,
+        "vmax": 160.0,
+        "major_step": 40.0,
+        "minor_divisions": 5,
+        "unit": "°C",
+        "label": "TEMPERATURE",
+        "sweep_deg": 270,
+        "clockwise": true,
+        "red_zone_from": 120.0,
+        "setpoint": null,
+        "maxhold_pointer": null,
+        "needle_value": 152.0,
+        "face_style": "white",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "dataset": "..\\..\\data",
+  "dataset_id": "f8c80137fa0ca16e1f551abe66da4ecbd2d7ea647b818a606000d8bb2e2da1e0",
+  "count": 300,
+  "models": [
+    "ollama:cosmos-reason2:8b"
+  ],
+  "skipped": [],
+  "rejection": {
+    "1": {
+      "attempted": 64,
+      "rejected": 4,
+      "rate": 0.0625
+    },
+    "2": {
+      "attempted": 60,
+      "rejected": 0,
+      "rate": 0.0
+    },
+    "3": {
+      "attempted": 74,
+      "rejected": 14,
+      "rate": 0.1891891891891892
+    },
+    "4": {
+      "attempted": 115,
+      "rejected": 55,
+      "rate": 0.4782608695652174
+    },
+    "5": {
+      "attempted": 305,
+      "rejected": 245,
+      "rate": 0.8032786885245902
+    }
+  }
+}

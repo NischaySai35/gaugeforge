@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00019",
+  "seed": 5349818214169932565,
+  "task_type": "exact_read",
+  "difficulty": 4,
+  "knobs": {
+    "tilt": 0.54,
+    "rotation": 0.44,
+    "glare": 0.55,
+    "blur": 0.42,
+    "low_light": 0.45,
+    "noise": 0.28,
+    "jpeg": 0.31,
+    "occlusion": 0.52,
+    "dirt": 0.38,
+    "low_resolution": 0.45,
+    "distractor": 0.72
+  },
+  "image_path": "gf-00019/image.png",
+  "image_sha256": "15bc8ece2e485fce5c335aca19a625d5d4d176e1834b8e5a15cba0c8bb78855f",
+  "question": "What value does the main needle show in kPa? Use the thick dark needle. Reply with ANSWER: <value>, using a number.",
+  "answer": 130.0,
+  "tolerance": 5.0,
+  "unit": "kPa",
+  "full_scale": 250.0,
+  "answer_explanation": "The rendered needle is at 130 kPa.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 275.0,
+        "angle_error_deg": 0.4,
+        "final_angle_error_deg": 1.4,
+        "final_contrast": 25.0,
+        "min_tick_spacing_px": 12.38,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 3225159806,
+        "vmin": 0.0,
+        "vmax": 250.0,
+        "major_step": 50.0,
+        "minor_divisions": 5,
+        "unit": "kPa",
+        "label": "PRESSURE",
+        "sweep_deg": 270,
+        "clockwise": true,
+        "red_zone_from": 150.0,
+        "setpoint": null,
+        "maxhold_pointer": 85.0,
+        "needle_value": 130.0,
+        "face_style": "white",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}

@@ -34,3 +34,32 @@ def test_missing_credentials_skip_without_network(tmp_path, monkeypatch):
     result = cli.invoke(app, ["evaluate", "tasks", "--models", "mock:rounder,openai,gemini,anthropic", "--out", "run"])
     assert result.exit_code == 0, (result.output, result.exception)
     assert len(load_run(tmp_path / "run")[0]["skipped"]) == 3
+
+
+def test_blind_sheet_hides_key_and_replies_score(tmp_path):
+    import json
+    from typer.testing import CliRunner
+    from gaugeforge.cli import app
+    from gaugeforge.package import generate, load_dataset
+
+    data = tmp_path / "data"
+    generate(data, 12, 3, (1, 2))
+    runner = CliRunner()
+    blind = tmp_path / "blind"
+    assert runner.invoke(app, ["blind", str(data), "--n", "6", "--out", str(blind)]).exit_code == 0
+    sheet = (blind / "questions.jsonl").read_text(encoding="utf-8")
+    rows = [json.loads(line) for line in sheet.splitlines()]
+    assert len(rows) == 6 and not list(blind.rglob("task.json"))
+    assert "answer" not in sheet and "explanation" not in sheet
+    _, tasks = load_dataset(data)
+    truth = {task.task_id: task for task in tasks}
+    replies = tmp_path / "replies.jsonl"
+    replies.write_text("\n".join(json.dumps({
+        "task_id": row["task_id"],
+        "reply": "ANSWER: " + (("YES" if truth[row["task_id"]].answer else "NO")
+                               if isinstance(truth[row["task_id"]].answer, bool) else str(truth[row["task_id"]].answer)),
+    }) for row in rows), encoding="utf-8")
+    result = runner.invoke(app, ["import-replies", str(data), str(replies), "--model", "manual:oracle",
+                                 "--out", str(tmp_path / "run")])
+    assert result.exit_code == 0, result.output
+    assert "accuracy 100.0%" in result.output

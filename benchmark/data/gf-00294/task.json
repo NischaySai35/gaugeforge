@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00294",
+  "seed": 8361323890464870332,
+  "task_type": "display_mismatch",
+  "difficulty": 4,
+  "knobs": {
+    "tilt": 0.54,
+    "rotation": 0.44,
+    "glare": 0.55,
+    "blur": 0.42,
+    "low_light": 0.45,
+    "noise": 0.28,
+    "jpeg": 0.31,
+    "occlusion": 0.52,
+    "dirt": 0.38,
+    "low_resolution": 0.45,
+    "distractor": 0.72
+  },
+  "image_path": "gf-00294/image.png",
+  "image_sha256": "a569cb9ad68fa5350f2ff559113d5f2482d9f925cce9f21efed90cca92404cd6",
+  "question": "Does the digital display agree with the main needle within one minor tick (inclusive)? Use the thick dark needle. Reply with ANSWER: <value>, using YES or NO.",
+  "answer": false,
+  "tolerance": 0.0,
+  "unit": null,
+  "full_scale": null,
+  "answer_explanation": "The digital reading is 40 and the needle is 30 °C. The absolute difference is 10 against a 4 minor tick interval.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 174.5,
+        "angle_error_deg": 0.5,
+        "final_angle_error_deg": 0.5,
+        "final_contrast": 80.73,
+        "min_tick_spacing_px": 11.01,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 877170099,
+        "vmin": 20.0,
+        "vmax": 120.0,
+        "major_step": 20.0,
+        "minor_divisions": 5,
+        "unit": "°C",
+        "label": "TEMPERATURE",
+        "sweep_deg": 240,
+        "clockwise": true,
+        "red_zone_from": 80.0,
+        "setpoint": null,
+        "maxhold_pointer": 48.0,
+        "needle_value": 30.0,
+        "face_style": "silver",
+        "has_digital_display": true,
+        "digital_value": 40.0
+      }
+    ],
+    "columns": 1
+  }
+}

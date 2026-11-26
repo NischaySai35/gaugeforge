@@ -1,0 +1,6 @@
+{
+  "dataset_id": "f8c80137fa0ca16e1f551abe66da4ecbd2d7ea647b818a606000d8bb2e2da1e0",
+  "count": 90,
+  "seed": 7,
+  "instructions": "Answer each question from its image only. Write one JSON line per task to replies.jsonl: {\"task_id\": ..., \"reply\": ...}"
+}

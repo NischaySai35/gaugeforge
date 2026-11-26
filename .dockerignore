@@ -1,0 +1,9 @@
+.git
+.venv
+.env
+outputs
+data
+**/__pycache__
+.pytest_cache
+*.egg-info
+GaugeForge_ClaudeCode_Prompt.md

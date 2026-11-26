@@ -58,3 +58,72 @@ def test_manifest_and_task_integrity(tmp_path):
     package.write_bytes(package.read_bytes() + b" ")
     with pytest.raises(ValueError, match="package hash mismatch"):
         load_dataset(root)
+
+
+def test_audit_accepts_recompressed_png_but_catches_pixel_edits(tmp_path):
+    import json
+    from PIL import Image
+
+    root = tmp_path / "data"
+    manifest = generate(root, 2, 45, (1,))
+
+    def rewrite(task_id, mutate=None, level=6):
+        image_path = root / task_id / "image.png"
+        with Image.open(image_path) as image:
+            image = image.convert("RGB")
+        if mutate:
+            mutate(image)
+        image.save(image_path, format="PNG", compress_level=level)
+        digest = sha256(image_path.read_bytes()).hexdigest()
+        task_file = root / task_id / "task.json"
+        task = json.loads(task_file.read_text(encoding="utf-8"))
+        task["image_sha256"] = digest
+        payload = (json.dumps(task, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        task_file.write_bytes(payload)
+        data = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        for entry in data["tasks"]:
+            if entry["task_id"] == task_id:
+                entry["sha256"], entry["task_sha256"] = digest, sha256(payload).hexdigest()
+        data["dataset_id"] = sha256(json.dumps(data["tasks"], sort_keys=True).encode()).hexdigest()
+        (root / "manifest.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    first, second = (entry["task_id"] for entry in manifest["tasks"])
+    rewrite(first, level=1)  # different zlib bytes, identical pixels
+    assert audit(root) == (2, [])
+    rewrite(second, lambda image: image.putpixel((5, 5), (255, 0, 255)))
+    assert audit(root)[1] == [f"{second}: deterministic pixel replay differs"]
+
+
+def test_opencv_cross_check_rejects_misdrawn_needle():
+    panel = sample(45, "exact_read", 1)
+    gauge = panel.gauges[0]
+    moved = gauge.needle_value + gauge.minor * 3 if gauge.needle_value + gauge.minor * 3 <= gauge.vmax \
+        else gauge.needle_value - gauge.minor * 3
+    misdrawn = panel.model_copy(update={"gauges": [gauge.model_copy(update={"needle_value": moved})]})
+    _, geometry = render(panel)
+    clean, _ = render(misdrawn)
+    frame = augment(clean, 45, PRESETS[1])
+    checked = validate_render(clean, frame, panel, geometry, "exact_read", 1)
+    assert "G1: clean needle cross-check" in checked["issues"]
+
+
+def test_display_agreement_boundary_is_one_minor_tick():
+    panel = sample(9, "display_mismatch", 1)
+    gauge = panel.gauges[0]
+
+    def verdict(ticks):
+        shifted = gauge.model_copy(update={"digital_value": gauge.needle_value + ticks * gauge.minor})
+        return reference(panel.model_copy(update={"gauges": [shifted]}), "display_mismatch")[0]
+
+    assert verdict(1.0) is True and verdict(-1.0) is True
+    assert verdict(1.5) is False and verdict(-1.5) is False
+
+
+def test_validator_rejects_needle_near_red_boundary():
+    panel = sample(21, "red_zone", 2, positive=True)
+    gauge = panel.gauges[0]
+    edge = gauge.model_copy(update={"needle_value": gauge.red_zone_from + gauge.minor / 2})
+    panel = panel.model_copy(update={"gauges": [edge]})
+    clean, geometry = render(panel)
+    frame = augment(clean, 21, PRESETS[1])
+    assert "G1: red boundary ambiguity" in validate_render(clean, frame, panel, geometry, "red_zone", 2)["issues"]

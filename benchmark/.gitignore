@@ -1,0 +1,4 @@
+# Plotly HTML charts embed ~4.7 MB of JS each; regenerate with `gaugeforge report benchmark/runs/<run>`
+runs/*/*.html
+.replay-cache/
+combined/*.html

@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00194",
+  "seed": 8876586563921182915,
+  "task_type": "red_zone",
+  "difficulty": 4,
+  "knobs": {
+    "tilt": 0.54,
+    "rotation": 0.44,
+    "glare": 0.55,
+    "blur": 0.42,
+    "low_light": 0.45,
+    "noise": 0.28,
+    "jpeg": 0.31,
+    "occlusion": 0.52,
+    "dirt": 0.38,
+    "low_resolution": 0.45,
+    "distractor": 0.72
+  },
+  "image_path": "gf-00194/image.png",
+  "image_sha256": "1ffe249f4d2f48db7c02b91d8d1221861b413545b13883a9582bb75c5cdf74b7",
+  "question": "Is the main needle in the red danger zone? Use the thick dark needle. Reply with ANSWER: <value>, using YES or NO.",
+  "answer": true,
+  "tolerance": 0.0,
+  "unit": null,
+  "full_scale": null,
+  "answer_explanation": "The needle is at 1.3 MPa. Red starts at 0.8 MPa.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 325.5,
+        "angle_error_deg": 0.75,
+        "final_angle_error_deg": 0.75,
+        "final_contrast": 74.87,
+        "min_tick_spacing_px": 12.89,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 482549962,
+        "vmin": 0.0,
+        "vmax": 1.6,
+        "major_step": 0.4,
+        "minor_divisions": 4,
+        "unit": "MPa",
+        "label": "PRESSURE",
+        "sweep_deg": 180,
+        "clockwise": true,
+        "red_zone_from": 0.8,
+        "setpoint": null,
+        "maxhold_pointer": 1.012,
+        "needle_value": 1.3,
+        "face_style": "silver",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}

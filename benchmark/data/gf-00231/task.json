@@ -1,0 +1,147 @@
+{
+  "task_id": "gf-00231",
+  "seed": 7769881927761131381,
+  "task_type": "compare_panel",
+  "difficulty": 1,
+  "knobs": {
+    "tilt": 0.0,
+    "rotation": 0.0,
+    "glare": 0.0,
+    "blur": 0.0,
+    "low_light": 0.0,
+    "noise": 0.0,
+    "jpeg": 0.0,
+    "occlusion": 0.0,
+    "dirt": 0.0,
+    "low_resolution": 0.0,
+    "distractor": 0.0
+  },
+  "image_path": "gf-00231/image.png",
+  "image_sha256": "68686ade0a84226d1bb82e52fc32f0e638617e973d604d312a28ef8193ff47e2",
+  "question": "Which gauge is closest to the start of its red danger zone? Compare the absolute distance from each main needle to that boundary as a fraction of its own full scale. Use the thick dark needle. Reply with ANSWER: <value>, using a gauge ID such as G1.",
+  "answer": "G1",
+  "tolerance": 0.0,
+  "unit": null,
+  "full_scale": null,
+  "answer_explanation": "Distances to the start of red as shares of span are G1 8.0%, G2 47.5%, G3 42.0%, G4 58.0%.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 338.0,
+        "angle_error_deg": 0.4,
+        "final_angle_error_deg": 0.4,
+        "final_contrast": 192.0,
+        "min_tick_spacing_px": 13.94,
+        "needle_tip_visible": true
+      },
+      {
+        "gauge": "G2",
+        "opencv_angle": 209.5,
+        "angle_error_deg": 0.25,
+        "final_angle_error_deg": 0.25,
+        "final_contrast": 192.2,
+        "min_tick_spacing_px": 26.1,
+        "needle_tip_visible": true
+      },
+      {
+        "gauge": "G3",
+        "opencv_angle": 248.5,
+        "angle_error_deg": 0.1,
+        "final_angle_error_deg": 0.1,
+        "final_contrast": 182.33,
+        "min_tick_spacing_px": 13.94,
+        "needle_tip_visible": true
+      },
+      {
+        "gauge": "G4",
+        "opencv_angle": 320.0,
+        "angle_error_deg": 0.4,
+        "final_angle_error_deg": 0.4,
+        "final_contrast": 183.67,
+        "min_tick_spacing_px": 13.94,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 1125748124,
+        "vmin": 20.0,
+        "vmax": 120.0,
+        "major_step": 20.0,
+        "minor_divisions": 5,
+        "unit": "psi",
+        "label": "PRESSURE",
+        "sweep_deg": 180,
+        "clockwise": true,
+        "red_zone_from": 100.0,
+        "setpoint": null,
+        "maxhold_pointer": null,
+        "needle_value": 108.0,
+        "face_style": "white",
+        "has_digital_display": false,
+        "digital_value": null
+      },
+      {
+        "seed": 3538879848,
+        "vmin": 0.0,
+        "vmax": 160.0,
+        "major_step": 40.0,
+        "minor_divisions": 5,
+        "unit": "°C",
+        "label": "TEMPERATURE",
+        "sweep_deg": 270,
+        "clockwise": true,
+        "red_zone_from": 120.0,
+        "setpoint": null,
+        "maxhold_pointer": null,
+        "needle_value": 44.0,
+        "face_style": "white",
+        "has_digital_display": false,
+        "digital_value": null
+      },
+      {
+        "seed": 2465694148,
+        "vmin": 0.0,
+        "vmax": 10.0,
+        "major_step": 2.0,
+        "minor_divisions": 5,
+        "unit": "bar",
+        "label": "PRESSURE",
+        "sweep_deg": 180,
+        "clockwise": true,
+        "red_zone_from": 8.0,
+        "setpoint": null,
+        "maxhold_pointer": null,
+        "needle_value": 3.8,
+        "face_style": "ivory",
+        "has_digital_display": false,
+        "digital_value": null
+      },
+      {
+        "seed": 3563009904,
+        "vmin": 0.0,
+        "vmax": 250.0,
+        "major_step": 50.0,
+        "minor_divisions": 5,
+        "unit": "kPa",
+        "label": "PRESSURE",
+        "sweep_deg": 180,
+        "clockwise": false,
+        "red_zone_from": 200.0,
+        "setpoint": null,
+        "maxhold_pointer": null,
+        "needle_value": 55.0,
+        "face_style": "ivory",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 2
+  }
+}

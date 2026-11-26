@@ -1,0 +1,93 @@
+{
+  "task_id": "gf-00021",
+  "seed": 3432425485218306942,
+  "task_type": "compare_panel",
+  "difficulty": 1,
+  "knobs": {
+    "tilt": 0.0,
+    "rotation": 0.0,
+    "glare": 0.0,
+    "blur": 0.0,
+    "low_light": 0.0,
+    "noise": 0.0,
+    "jpeg": 0.0,
+    "occlusion": 0.0,
+    "dirt": 0.0,
+    "low_resolution": 0.0,
+    "distractor": 0.0
+  },
+  "image_path": "gf-00021/image.png",
+  "image_sha256": "f6a698e69d2a09a908764cedf0a8e7dc793cc3ec02d668ae1af1b1ba846046b1",
+  "question": "Which gauge is closest to the start of its red danger zone? Compare the absolute distance from each main needle to that boundary as a fraction of its own full scale. Use the thick dark needle. Reply with ANSWER: <value>, using a gauge ID such as G1.",
+  "answer": "G2",
+  "tolerance": 0.0,
+  "unit": null,
+  "full_scale": null,
+  "answer_explanation": "Distances to the start of red as shares of span are G1 45.0%, G2 32.5%.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 149.0,
+        "angle_error_deg": 0.5,
+        "final_angle_error_deg": 0.5,
+        "final_contrast": 184.0,
+        "min_tick_spacing_px": 26.1,
+        "needle_tip_visible": true
+      },
+      {
+        "gauge": "G2",
+        "opencv_angle": 182.5,
+        "angle_error_deg": 0.25,
+        "final_angle_error_deg": 0.25,
+        "final_contrast": 192.43,
+        "min_tick_spacing_px": 26.1,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 831701461,
+        "vmin": 0.0,
+        "vmax": 160.0,
+        "major_step": 40.0,
+        "minor_divisions": 5,
+        "unit": "°C",
+        "label": "TEMPERATURE",
+        "sweep_deg": 270,
+        "clockwise": false,
+        "red_zone_from": 80.0,
+        "setpoint": null,
+        "maxhold_pointer": null,
+        "needle_value": 152.0,
+        "face_style": "ivory",
+        "has_digital_display": false,
+        "digital_value": null
+      },
+      {
+        "seed": 3459262527,
+        "vmin": 0.0,
+        "vmax": 4.0,
+        "major_step": 1.0,
+        "minor_divisions": 5,
+        "unit": "bar",
+        "label": "PRESSURE",
+        "sweep_deg": 270,
+        "clockwise": true,
+        "red_zone_from": 2.0,
+        "setpoint": null,
+        "maxhold_pointer": null,
+        "needle_value": 0.7,
+        "face_style": "white",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 2
+  }
+}

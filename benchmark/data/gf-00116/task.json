@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00116",
+  "seed": 6261099763315825582,
+  "task_type": "red_zone",
+  "difficulty": 1,
+  "knobs": {
+    "tilt": 0.0,
+    "rotation": 0.0,
+    "glare": 0.0,
+    "blur": 0.0,
+    "low_light": 0.0,
+    "noise": 0.0,
+    "jpeg": 0.0,
+    "occlusion": 0.0,
+    "dirt": 0.0,
+    "low_resolution": 0.0,
+    "distractor": 0.0
+  },
+  "image_path": "gf-00116/image.png",
+  "image_sha256": "5dc51bcfff6016e2e721abd84bc578b5b99fcc67ee714ff629eeac3477d8a677",
+  "question": "Is the main needle in the red danger zone? Use the thick dark needle. Reply with ANSWER: <value>, using YES or NO.",
+  "answer": true,
+  "tolerance": 0.0,
+  "unit": null,
+  "full_scale": null,
+  "answer_explanation": "The needle is at 20.5 bar. Red starts at 15 bar.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 356.0,
+        "angle_error_deg": 0.4,
+        "final_angle_error_deg": 0.4,
+        "final_contrast": 182.27,
+        "min_tick_spacing_px": 20.9,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 3296962619,
+        "vmin": 0.0,
+        "vmax": 25.0,
+        "major_step": 5.0,
+        "minor_divisions": 5,
+        "unit": "bar",
+        "label": "PRESSURE",
+        "sweep_deg": 270,
+        "clockwise": true,
+        "red_zone_from": 15.0,
+        "setpoint": null,
+        "maxhold_pointer": null,
+        "needle_value": 20.5,
+        "face_style": "ivory",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}

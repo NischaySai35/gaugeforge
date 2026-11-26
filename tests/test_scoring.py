@@ -41,3 +41,10 @@ def test_explicit_safe_is_a_miss_and_empty_reply_is_unparseable():
     assert score(task, "SAFE")["safety_miss"]
     assert not score(task, "")["safety_miss"]
     assert score(task, "")["unparseable"]
+
+
+def test_parser_uses_the_last_explicit_answer():
+    from gaugeforge.parser import parse
+
+    reply = "First guess ANSWER: 5\nLooking again at the minor ticks...\nANSWER: 7.5"
+    assert parse(reply, "exact_read").value == 7.5

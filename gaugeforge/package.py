@@ -138,14 +138,18 @@ def audit(root: Path) -> tuple[int, list[str]]:
         payload = (root / task.image_path).read_bytes()
         clean, geometry = render(task.panel)
         frame = augment(clean, task.seed, task.knobs)
-        generated = png_bytes(frame.image)
+        replayed = np.asarray(frame.image.convert("RGB"))
         with Image.open(io.BytesIO(payload)) as candidate:
             frame.image = candidate.convert("RGB")
+        saved = np.asarray(frame.image)
         checks = validate_render(clean, frame, task.panel, geometry, task.task_type, task.difficulty)
         expected = reference(task.panel, task.task_type)
         observed = (task.answer, task.tolerance, task.unit, task.full_scale, task.answer_explanation)
-        if hashlib.sha256(payload).hexdigest() != task.image_sha256 or generated != payload:
-            issues.append(f"{task.task_id}: image hash or deterministic replay differs")
+        if hashlib.sha256(payload).hexdigest() != task.image_sha256:
+            issues.append(f"{task.task_id}: saved PNG does not match its recorded hash")
+        # Compare decoded pixels: zlib builds differ across platforms, so PNG bytes may not.
+        if replayed.shape != saved.shape or not np.array_equal(replayed, saved):
+            issues.append(f"{task.task_id}: deterministic pixel replay differs")
         if type(expected[0]) is not type(task.answer) or expected != observed:
             issues.append(f"{task.task_id}: reference differs")
         if task.question != make_question(task.panel, task.task_type):

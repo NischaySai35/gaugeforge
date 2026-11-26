@@ -15,6 +15,7 @@ from gaugeforge.spec import TASK_TYPES
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples" / "mock-run"
 OUTPUT = ROOT / "outputs"
+BENCHMARK = ROOT / "benchmark" / "combined"
 LABELS = dict(zip(TASK_TYPES, ["Exact reading", "Red-zone check", "Panel comparison",
                               "Setpoint delta", "Unit conversion", "Display agreement"]))
 
@@ -128,7 +129,7 @@ with arena_tab:
         except (OSError, ValueError, RuntimeError) as exc:
             st.error(str(exc))
 
-runs = [EXAMPLE] if (EXAMPLE / "run.json").is_file() else []
+runs = [path for path in (BENCHMARK, EXAMPLE) if (path / "run.json").is_file()]
 if OUTPUT.is_dir():
     runs += sorted({path.parent for pattern in ("*/run.json", "*/*/run.json")
                     for path in OUTPUT.glob(pattern)}, reverse=True)
@@ -137,10 +138,9 @@ with st.sidebar:
     st.header("Model evaluation")
     if runs:
         options = [str(path) for path in runs]
-        index = next((i for i, path in enumerate(runs) if path.parent.name.startswith(("demo-", "first-demo"))), 0)
-        run_name = st.selectbox("Evaluation run", options, index=index, key="run_selector",
-                                format_func=lambda name: "Bundled mock run" if Path(name) == EXAMPLE
-                                else Path(name).relative_to(OUTPUT).as_posix())
+        labels = {str(BENCHMARK): "Benchmark · Claude, Qwen, Cosmos", str(EXAMPLE): "Bundled mock run"}
+        run_name = st.selectbox("Evaluation run", options, index=0, key="run_selector",
+                                format_func=lambda name: labels.get(name) or Path(name).relative_to(OUTPUT).as_posix())
     else:
         run_name = None
     with st.expander("Open another run"):

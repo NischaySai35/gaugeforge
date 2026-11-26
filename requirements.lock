@@ -1,0 +1,15 @@
+# Exact versions used to build the reference Docker image and the committed benchmark.
+numpy==2.5.5
+pillow==12.3.0
+opencv-python-headless==4.14.0.94
+pydantic==2.14.4
+typer==0.29.2
+click==8.5.1
+pandas==3.1.1
+plotly==7.1.0
+streamlit==1.67.0
+python-dotenv==1.2.4
+PyYAML==6.0.3
+httpx==0.28.1
+openai==3.57.0
+pytest==9.2.0

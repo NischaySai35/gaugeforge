@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00025",
+  "seed": 4611271173392509258,
+  "task_type": "exact_read",
+  "difficulty": 5,
+  "knobs": {
+    "tilt": 0.79,
+    "rotation": 0.62,
+    "glare": 0.73,
+    "blur": 0.57,
+    "low_light": 0.58,
+    "noise": 0.39,
+    "jpeg": 0.47,
+    "occlusion": 0.7,
+    "dirt": 0.6,
+    "low_resolution": 0.6,
+    "distractor": 0.95
+  },
+  "image_path": "gf-00025/image.png",
+  "image_sha256": "62133685cec51ab9325653e05363f9e4c98a2053fecbb2ca122c13c2e9f77ff0",
+  "question": "What value does the main needle show in °C? Use the thick dark needle. Reply with ANSWER: <value>, using a number.",
+  "answer": 30.0,
+  "tolerance": 2.0,
+  "unit": "°C",
+  "full_scale": 100.0,
+  "answer_explanation": "The rendered needle is at 30 °C.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 18.0,
+        "angle_error_deg": 0.0,
+        "final_angle_error_deg": 0.5,
+        "final_contrast": 55.0,
+        "min_tick_spacing_px": 9.91,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 747061575,
+        "vmin": 20.0,
+        "vmax": 120.0,
+        "major_step": 20.0,
+        "minor_divisions": 5,
+        "unit": "°C",
+        "label": "TEMPERATURE",
+        "sweep_deg": 270,
+        "clockwise": false,
+        "red_zone_from": 80.0,
+        "setpoint": null,
+        "maxhold_pointer": 48.0,
+        "needle_value": 30.0,
+        "face_style": "silver",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}

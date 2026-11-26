@@ -14,7 +14,7 @@ The final image must preserve at least four projected pixels between adjacent ti
 
 ## Evaluation
 
-Adapters receive only the image path and question. They send image content and question text to the model endpoint. The 24 published examples and their specifications are public. For a new model comparison, generate a held-out seed and evaluate each model on the same manifest. The key remains local to the scorer. `gaugeforge validate` replays the generator, recomputes the reference, checks PNG hashes, and reruns validation. Exact replay is tested within one installed rendering stack. Pillow, OpenCV, or compression changes can alter PNG bytes across environments.
+Adapters receive only the image path and question. They send image content and question text to the model endpoint. The 24 published examples and their specifications are public. For a new model comparison, generate a held-out seed and evaluate each model on the same manifest. The key remains local to the scorer. `gaugeforge validate` replays the generator, recomputes the reference, checks PNG hashes, and reruns validation. Replay compares decoded pixels, because PNG compression bytes differ between zlib builds. The committed data was verified pixel-identical on Windows and in the Linux Docker image. Pinned versions are in `requirements.lock`.
 
 - **Accuracy** is correct replies divided by all evaluated tasks, including parse failures and provider errors.
 - **Numeric MAE** is the mean absolute error divided by the relevant full scale, expressed as a percentage, over valid unit-compatible numeric replies. The report records its coverage.

@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00202",
+  "seed": 3646709648927510020,
+  "task_type": "setpoint_delta",
+  "difficulty": 2,
+  "knobs": {
+    "tilt": 0.15,
+    "rotation": 0.12,
+    "glare": 0.12,
+    "blur": 0.12,
+    "low_light": 0.12,
+    "noise": 0.08,
+    "jpeg": 0.08,
+    "occlusion": 0.0,
+    "dirt": 0.0,
+    "low_resolution": 0.12,
+    "distractor": 0.0
+  },
+  "image_path": "gf-00202/image.png",
+  "image_sha256": "2a1b00f6f70eb71703856ce9bdd696bcc5c5b1d97c45702a85fc3c47adca83b9",
+  "question": "In bar, what is the main reading minus the orange setpoint? Use a positive value above the marker and a negative value below it. Use the thick dark needle. Reply with ANSWER: <value>, using a number.",
+  "answer": 2.0,
+  "tolerance": 0.4,
+  "unit": "bar",
+  "full_scale": 16.0,
+  "answer_explanation": "Needle 6 minus setpoint 4, in bar.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 247.5,
+        "angle_error_deg": 0.0,
+        "final_angle_error_deg": 0.0,
+        "final_contrast": 118.0,
+        "min_tick_spacing_px": 15.25,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 1616454228,
+        "vmin": 0.0,
+        "vmax": 16.0,
+        "major_step": 4.0,
+        "minor_divisions": 5,
+        "unit": "bar",
+        "label": "PRESSURE",
+        "sweep_deg": 180,
+        "clockwise": true,
+        "red_zone_from": 12.0,
+        "setpoint": 4.0,
+        "maxhold_pointer": null,
+        "needle_value": 6.0,
+        "face_style": "ivory",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}

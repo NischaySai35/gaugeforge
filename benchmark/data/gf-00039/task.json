@@ -1,0 +1,120 @@
+{
+  "task_id": "gf-00039",
+  "seed": 2597426017465031250,
+  "task_type": "compare_panel",
+  "difficulty": 4,
+  "knobs": {
+    "tilt": 0.54,
+    "rotation": 0.44,
+    "glare": 0.55,
+    "blur": 0.42,
+    "low_light": 0.45,
+    "noise": 0.28,
+    "jpeg": 0.31,
+    "occlusion": 0.52,
+    "dirt": 0.38,
+    "low_resolution": 0.45,
+    "distractor": 0.72
+  },
+  "image_path": "gf-00039/image.png",
+  "image_sha256": "aa7e54d586f6a96b358c06a51c7fe14cf279c11adcf1827602c42f4a17c65197",
+  "question": "Which gauge is closest to the start of its red danger zone? Compare the absolute distance from each main needle to that boundary as a fraction of its own full scale. Use the thick dark needle. Reply with ANSWER: <value>, using a gauge ID such as G1.",
+  "answer": "G3",
+  "tolerance": 0.0,
+  "unit": null,
+  "full_scale": null,
+  "answer_explanation": "Distances to the start of red as shares of span are G1 20.0%, G2 48.0%, G3 5.0%.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 246.0,
+        "angle_error_deg": 0.0,
+        "final_angle_error_deg": 1.0,
+        "final_contrast": 65.0,
+        "min_tick_spacing_px": 11.32,
+        "needle_tip_visible": true
+      },
+      {
+        "gauge": "G2",
+        "opencv_angle": 221.5,
+        "angle_error_deg": 0.1,
+        "final_angle_error_deg": 1.4,
+        "final_contrast": 40.0,
+        "min_tick_spacing_px": 11.57,
+        "needle_tip_visible": true
+      },
+      {
+        "gauge": "G3",
+        "opencv_angle": 305.5,
+        "angle_error_deg": 0.5,
+        "final_angle_error_deg": 0.5,
+        "final_contrast": 50.0,
+        "min_tick_spacing_px": 8.3,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 4266316001,
+        "vmin": 0.0,
+        "vmax": 1.0,
+        "major_step": 0.2,
+        "minor_divisions": 5,
+        "unit": "MPa",
+        "label": "PRESSURE",
+        "sweep_deg": 240,
+        "clockwise": true,
+        "red_zone_from": 0.6,
+        "setpoint": null,
+        "maxhold_pointer": 0.58,
+        "needle_value": 0.4,
+        "face_style": "silver",
+        "has_digital_display": false,
+        "digital_value": null
+      },
+      {
+        "seed": 3227130199,
+        "vmin": 0.0,
+        "vmax": 250.0,
+        "major_step": 50.0,
+        "minor_divisions": 5,
+        "unit": "kPa",
+        "label": "PRESSURE",
+        "sweep_deg": 270,
+        "clockwise": true,
+        "red_zone_from": 200.0,
+        "setpoint": null,
+        "maxhold_pointer": null,
+        "needle_value": 80.0,
+        "face_style": "white",
+        "has_digital_display": false,
+        "digital_value": null
+      },
+      {
+        "seed": 304268599,
+        "vmin": 0.0,
+        "vmax": 160.0,
+        "major_step": 40.0,
+        "minor_divisions": 5,
+        "unit": "°C",
+        "label": "TEMPERATURE",
+        "sweep_deg": 180,
+        "clockwise": true,
+        "red_zone_from": 120.0,
+        "setpoint": null,
+        "maxhold_pointer": null,
+        "needle_value": 112.0,
+        "face_style": "white",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 3
+  }
+}

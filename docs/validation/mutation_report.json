@@ -1,0 +1,302 @@
+[
+  {
+    "area": "oracle",
+    "mutant": "psi conversion factor off by 0.1%",
+    "file": "gaugeforge/oracle.py",
+    "killed": true,
+    "killed_by": [
+      "unit tests",
+      "validate"
+    ],
+    "tests_tail": [
+      "FAILED tests/test_factory.py::test_oracle_handles_reverse_scale_and_conversion",
+      "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "1 failed, 10 passed in 8.65s"
+    ],
+    "validate_tail": [
+      "gf-00005: reference differs",
+      "gf-00017: reference differs"
+    ],
+    "seconds": 12.2
+  },
+  {
+    "area": "oracle",
+    "mutant": "red-zone comparison inverted",
+    "file": "gaugeforge/oracle.py",
+    "killed": true,
+    "killed_by": [
+      "unit tests",
+      "validate"
+    ],
+    "tests_tail": [
+      "FAILED tests/test_scoring.py::test_explicit_safe_is_a_miss_and_empty_reply_is_unparseable",
+      "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "1 failed, 33 passed in 9.82s"
+    ],
+    "validate_tail": [
+      "gf-00008: reference differs",
+      "gf-00014: reference differs",
+      "gf-00020: reference differs"
+    ],
+    "seconds": 13.6
+  },
+  {
+    "area": "oracle",
+    "mutant": "exact-read tolerance doubled",
+    "file": "gaugeforge/oracle.py",
+    "killed": true,
+    "killed_by": [
+      "validate"
+    ],
+    "tests_tail": [
+      "...................................                                      [100%]",
+      "35 passed in 9.35s"
+    ],
+    "validate_tail": [
+      "gf-00007: reference differs",
+      "gf-00013: reference differs",
+      "gf-00019: reference differs"
+    ],
+    "seconds": 12.9
+  },
+  {
+    "area": "oracle",
+    "mutant": "panel winner picks farthest gauge",
+    "file": "gaugeforge/oracle.py",
+    "killed": true,
+    "killed_by": [
+      "validate"
+    ],
+    "tests_tail": [
+      "...................................                                      [100%]",
+      "35 passed in 8.88s"
+    ],
+    "validate_tail": [
+      "gf-00009: reference differs",
+      "gf-00015: reference differs",
+      "gf-00021: reference differs"
+    ],
+    "seconds": 12.3
+  },
+  {
+    "area": "oracle",
+    "mutant": "setpoint delta sign flipped",
+    "file": "gaugeforge/oracle.py",
+    "killed": true,
+    "killed_by": [
+      "validate"
+    ],
+    "tests_tail": [
+      "...................................                                      [100%]",
+      "35 passed in 8.92s"
+    ],
+    "validate_tail": [
+      "gf-00010: reference differs",
+      "gf-00016: reference differs",
+      "gf-00022: reference differs"
+    ],
+    "seconds": 12.4
+  },
+  {
+    "area": "oracle",
+    "mutant": "display agreement allows two ticks",
+    "file": "gaugeforge/oracle.py",
+    "killed": true,
+    "killed_by": [
+      "unit tests"
+    ],
+    "tests_tail": [
+      "FAILED tests/test_factory.py::test_display_agreement_boundary_is_one_minor_tick",
+      "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "1 failed, 15 passed in 8.60s"
+    ],
+    "validate_tail": [
+      "Verified 24 tasks in C:\\Users\\NISCHAY SAI D R\\AppData\\Local\\Temp\\gf-mutant-4iwxcwjb\\examples\\tasks"
+    ],
+    "seconds": 12.0
+  },
+  {
+    "area": "oracle",
+    "mutant": "value-to-angle direction reversed",
+    "file": "gaugeforge/oracle.py",
+    "killed": true,
+    "killed_by": [
+      "unit tests",
+      "validate"
+    ],
+    "tests_tail": [
+      "FAILED tests/test_factory.py::test_oracle_handles_reverse_scale_and_conversion",
+      "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "1 failed, 10 passed in 8.12s"
+    ],
+    "validate_tail": [
+      "gf-00023: validation failed ['G1: final needle is difficult to recover']",
+      "gf-00024: deterministic pixel replay differs",
+      "gf-00024: validation failed ['G1: final needle is difficult to recover']"
+    ],
+    "seconds": 11.7
+  },
+  {
+    "area": "scorer",
+    "mutant": "numeric tolerance doubled",
+    "file": "gaugeforge/scorer.py",
+    "killed": true,
+    "killed_by": [
+      "unit tests"
+    ],
+    "tests_tail": [
+      "FAILED tests/test_scoring.py::test_tolerance_is_inclusive_and_wrong_unit_fails",
+      "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "1 failed, 32 passed in 9.08s"
+    ],
+    "validate_tail": [
+      "Verified 24 tasks in C:\\Users\\NISCHAY SAI D R\\AppData\\Local\\Temp\\gf-mutant-ljvxsq4p\\examples\\tasks"
+    ],
+    "seconds": 12.6
+  },
+  {
+    "area": "scorer",
+    "mutant": "unit mismatch ignored",
+    "file": "gaugeforge/scorer.py",
+    "killed": true,
+    "killed_by": [
+      "unit tests"
+    ],
+    "tests_tail": [
+      "FAILED tests/test_scoring.py::test_tolerance_is_inclusive_and_wrong_unit_fails",
+      "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "1 failed, 32 passed in 9.35s"
+    ],
+    "validate_tail": [
+      "Verified 24 tasks in C:\\Users\\NISCHAY SAI D R\\AppData\\Local\\Temp\\gf-mutant-u6o8hjn0\\examples\\tasks"
+    ],
+    "seconds": 13.0
+  },
+  {
+    "area": "scorer",
+    "mutant": "safety miss counts YES instead of NO",
+    "file": "gaugeforge/scorer.py",
+    "killed": true,
+    "killed_by": [
+      "unit tests"
+    ],
+    "tests_tail": [
+      "FAILED tests/test_scoring.py::test_explicit_safe_is_a_miss_and_empty_reply_is_unparseable",
+      "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "1 failed, 33 passed in 9.37s"
+    ],
+    "validate_tail": [
+      "Verified 24 tasks in C:\\Users\\NISCHAY SAI D R\\AppData\\Local\\Temp\\gf-mutant-ez5b2q7a\\examples\\tasks"
+    ],
+    "seconds": 12.9
+  },
+  {
+    "area": "parser",
+    "mutant": "'below' no longer negates setpoint delta",
+    "file": "gaugeforge/parser.py",
+    "killed": true,
+    "killed_by": [
+      "unit tests"
+    ],
+    "tests_tail": [
+      "FAILED tests/test_scoring.py::test_free_text[About 4 psi below the marker.-setpoint_delta-expected4]",
+      "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "1 failed, 22 passed in 8.90s"
+    ],
+    "validate_tail": [
+      "Verified 24 tasks in C:\\Users\\NISCHAY SAI D R\\AppData\\Local\\Temp\\gf-mutant-kj8izl8f\\examples\\tasks"
+    ],
+    "seconds": 12.3
+  },
+  {
+    "area": "parser",
+    "mutant": "last explicit ANSWER line ignored",
+    "file": "gaugeforge/parser.py",
+    "killed": true,
+    "killed_by": [
+      "unit tests"
+    ],
+    "tests_tail": [
+      "FAILED tests/test_scoring.py::test_parser_uses_the_last_explicit_answer - Ass...",
+      "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "1 failed, 34 passed in 9.00s"
+    ],
+    "validate_tail": [
+      "Verified 24 tasks in C:\\Users\\NISCHAY SAI D R\\AppData\\Local\\Temp\\gf-mutant-4xi50qol\\examples\\tasks"
+    ],
+    "seconds": 12.5
+  },
+  {
+    "area": "renderer",
+    "mutant": "needle drawn 4 degrees off",
+    "file": "gaugeforge/render2d.py",
+    "killed": true,
+    "killed_by": [
+      "validate"
+    ],
+    "tests_tail": [
+      "...................................                                      [100%]",
+      "35 passed in 8.86s"
+    ],
+    "validate_tail": [
+      "gf-00023: validation failed ['G1: final needle is difficult to recover']",
+      "gf-00024: deterministic pixel replay differs",
+      "gf-00024: validation failed ['G1: final needle is difficult to recover']"
+    ],
+    "seconds": 12.4
+  },
+  {
+    "area": "validator",
+    "mutant": "OpenCV clean cross-check disabled",
+    "file": "gaugeforge/validator.py",
+    "killed": true,
+    "killed_by": [
+      "unit tests"
+    ],
+    "tests_tail": [
+      "FAILED tests/test_factory.py::test_opencv_cross_check_rejects_misdrawn_needle",
+      "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "1 failed, 14 passed in 9.01s"
+    ],
+    "validate_tail": [
+      "Verified 24 tasks in C:\\Users\\NISCHAY SAI D R\\AppData\\Local\\Temp\\gf-mutant-l3wrn01t\\examples\\tasks"
+    ],
+    "seconds": 12.4
+  },
+  {
+    "area": "validator",
+    "mutant": "needle occlusion check disabled",
+    "file": "gaugeforge/validator.py",
+    "killed": true,
+    "killed_by": [
+      "unit tests"
+    ],
+    "tests_tail": [
+      "FAILED tests/test_factory.py::test_validator_rejects_occluded_tip - Assertion...",
+      "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "1 failed, 11 passed in 8.31s"
+    ],
+    "validate_tail": [
+      "Verified 24 tasks in C:\\Users\\NISCHAY SAI D R\\AppData\\Local\\Temp\\gf-mutant-y0ue0470\\examples\\tasks"
+    ],
+    "seconds": 11.7
+  },
+  {
+    "area": "validator",
+    "mutant": "red-boundary ambiguity filter disabled",
+    "file": "gaugeforge/validator.py",
+    "killed": true,
+    "killed_by": [
+      "unit tests"
+    ],
+    "tests_tail": [
+      "FAILED tests/test_factory.py::test_validator_rejects_needle_near_red_boundary",
+      "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "1 failed, 16 passed in 8.52s"
+    ],
+    "validate_tail": [
+      "Verified 24 tasks in C:\\Users\\NISCHAY SAI D R\\AppData\\Local\\Temp\\gf-mutant-a_ukoaxg\\examples\\tasks"
+    ],
+    "seconds": 11.9
+  }
+]

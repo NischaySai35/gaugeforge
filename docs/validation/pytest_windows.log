@@ -1,0 +1,45 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- D:\innodata\.venv\Scripts\python.exe
+rootdir: d:\innodata
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 35 items
+
+tests/test_adapters.py::test_image_only_provider_requests PASSED         [  2%]
+tests/test_cli.py::test_demo_runs_end_to_end PASSED                      [  5%]
+tests/test_cli.py::test_missing_credentials_skip_without_network PASSED  [  8%]
+tests/test_cli.py::test_blind_sheet_hides_key_and_replies_score PASSED   [ 11%]
+tests/test_factory.py::test_seed_reproduces_package_and_png[exact_read] PASSED [ 14%]
+tests/test_factory.py::test_seed_reproduces_package_and_png[red_zone] PASSED [ 17%]
+tests/test_factory.py::test_seed_reproduces_package_and_png[compare_panel] PASSED [ 20%]
+tests/test_factory.py::test_seed_reproduces_package_and_png[setpoint_delta] PASSED [ 22%]
+tests/test_factory.py::test_seed_reproduces_package_and_png[unit_convert] PASSED [ 25%]
+tests/test_factory.py::test_seed_reproduces_package_and_png[display_mismatch] PASSED [ 28%]
+tests/test_factory.py::test_oracle_handles_reverse_scale_and_conversion PASSED [ 31%]
+tests/test_factory.py::test_validator_rejects_occluded_tip PASSED        [ 34%]
+tests/test_factory.py::test_manifest_and_task_integrity PASSED           [ 37%]
+tests/test_factory.py::test_audit_accepts_recompressed_png_but_catches_pixel_edits PASSED [ 40%]
+tests/test_factory.py::test_opencv_cross_check_rejects_misdrawn_needle PASSED [ 42%]
+tests/test_factory.py::test_display_agreement_boundary_is_one_minor_tick PASSED [ 45%]
+tests/test_factory.py::test_validator_rejects_needle_near_red_boundary PASSED [ 48%]
+tests/test_ollama.py::test_ollama_adapter_sends_only_image_and_question PASSED [ 51%]
+tests/test_scoring.py::test_free_text[\n**ANSWER: \u221212.5 \xb0C**-exact_read-expected0] PASSED [ 54%]
+tests/test_scoring.py::test_free_text[I see about 1,275.5 kPa.-unit_convert-expected1] PASSED [ 57%]
+tests/test_scoring.py::test_free_text[between 6 and 7 bar-exact_read-expected2] PASSED [ 60%]
+tests/test_scoring.py::test_free_text[ANSWER: 6.-exact_read-expected3] PASSED [ 62%]
+tests/test_scoring.py::test_free_text[About 4 psi below the marker.-setpoint_delta-expected4] PASSED [ 65%]
+tests/test_scoring.py::test_free_text[The closest gauge is G-2.-compare_panel-expected5] PASSED [ 68%]
+tests/test_scoring.py::test_free_text[I considered G1.\nFinal answer: G2-compare_panel-expected6] PASSED [ 71%]
+tests/test_scoring.py::test_free_text[The needle is not in the red zone.-red_zone-expected7] PASSED [ 74%]
+tests/test_scoring.py::test_free_text[Looks SAFE.-red_zone-expected8] PASSED [ 77%]
+tests/test_scoring.py::test_free_text[The needle is unsafe.-red_zone-expected9] PASSED [ 80%]
+tests/test_scoring.py::test_free_text[The display does not agree with the dial.-display_mismatch-expected10] PASSED [ 82%]
+tests/test_scoring.py::test_free_text[I'm unsure whether G1 or G2 is closer.-compare_panel-expected11] PASSED [ 85%]
+tests/test_scoring.py::test_free_text[1e999 bar-exact_read-expected12] PASSED [ 88%]
+tests/test_scoring.py::test_free_text[It might be 8, or 9.-exact_read-expected13] PASSED [ 91%]
+tests/test_scoring.py::test_tolerance_is_inclusive_and_wrong_unit_fails PASSED [ 94%]
+tests/test_scoring.py::test_explicit_safe_is_a_miss_and_empty_reply_is_unparseable PASSED [ 97%]
+tests/test_scoring.py::test_parser_uses_the_last_explicit_answer PASSED  [100%]
+
+============================= 35 passed in 8.74s ==============================

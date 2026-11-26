@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00256",
+  "seed": 8630185214403235673,
+  "task_type": "setpoint_delta",
+  "difficulty": 1,
+  "knobs": {
+    "tilt": 0.0,
+    "rotation": 0.0,
+    "glare": 0.0,
+    "blur": 0.0,
+    "low_light": 0.0,
+    "noise": 0.0,
+    "jpeg": 0.0,
+    "occlusion": 0.0,
+    "dirt": 0.0,
+    "low_resolution": 0.0,
+    "distractor": 0.0
+  },
+  "image_path": "gf-00256/image.png",
+  "image_sha256": "f5b10368db674c5078778aebfdec367d214316e34b350cf70409b84219f4613a",
+  "question": "In MPa, what is the main reading minus the orange setpoint? Use a positive value above the marker and a negative value below it. Use the thick dark needle. Reply with ANSWER: <value>, using a number.",
+  "answer": -0.7,
+  "tolerance": 0.05,
+  "unit": "MPa",
+  "full_scale": 1.6,
+  "answer_explanation": "Needle 0.1 minus setpoint 0.8, in MPa.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 165.0,
+        "angle_error_deg": 0.0,
+        "final_angle_error_deg": 0.0,
+        "final_contrast": 184.27,
+        "min_tick_spacing_px": 28.98,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 2582301469,
+        "vmin": 0.0,
+        "vmax": 1.6,
+        "major_step": 0.4,
+        "minor_divisions": 4,
+        "unit": "MPa",
+        "label": "PRESSURE",
+        "sweep_deg": 240,
+        "clockwise": true,
+        "red_zone_from": 0.8,
+        "setpoint": 0.8,
+        "maxhold_pointer": null,
+        "needle_value": 0.1,
+        "face_style": "ivory",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}

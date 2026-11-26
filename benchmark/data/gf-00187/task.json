@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00187",
+  "seed": 8053214466818120686,
+  "task_type": "exact_read",
+  "difficulty": 2,
+  "knobs": {
+    "tilt": 0.15,
+    "rotation": 0.12,
+    "glare": 0.12,
+    "blur": 0.12,
+    "low_light": 0.12,
+    "noise": 0.08,
+    "jpeg": 0.08,
+    "occlusion": 0.0,
+    "dirt": 0.0,
+    "low_resolution": 0.12,
+    "distractor": 0.0
+  },
+  "image_path": "gf-00187/image.png",
+  "image_sha256": "b4dbc9c33a30a7c55f01bb8f724a54bb5fb67a6bef6a8dae5a32bfe9d060da93",
+  "question": "What value does the main needle show in psi? Use the thick dark needle. Reply with ANSWER: <value>, using a number.",
+  "answer": 60.0,
+  "tolerance": 2.0,
+  "unit": "psi",
+  "full_scale": 100.0,
+  "answer_explanation": "The rendered needle is at 60 psi.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 297.0,
+        "angle_error_deg": 0.0,
+        "final_angle_error_deg": 0.5,
+        "final_contrast": 115.0,
+        "min_tick_spacing_px": 18.28,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 1358128675,
+        "vmin": 0.0,
+        "vmax": 100.0,
+        "major_step": 20.0,
+        "minor_divisions": 5,
+        "unit": "psi",
+        "label": "PRESSURE",
+        "sweep_deg": 270,
+        "clockwise": true,
+        "red_zone_from": 60.0,
+        "setpoint": null,
+        "maxhold_pointer": null,
+        "needle_value": 60.0,
+        "face_style": "ivory",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}

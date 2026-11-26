@@ -1,0 +1,14 @@
+s..................................                                      [100%]
+34 passed, 1 skipped in 5.79s
+Verified 24 tasks in /app/examples/tasks
+Verified 300 tasks in /app/benchmark/data
+Generating 60 verified gauge tasks…
+  Level 1 · 0/12 rejected (0%)
+  Level 2 · 0/12 rejected (0%)
+  Level 3 · 7/19 rejected (37%)
+  Level 4 · 6/18 rejected (33%)
+  Level 5 · 37/49 rejected (76%)
+Running three mock profiles…
+Demo complete · 180 mock replies
+Report saved to /tmp/gaugeforge-demo/run/report.md
+Open the dashboard with streamlit run app/dashboard.py

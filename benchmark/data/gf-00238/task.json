@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00238",
+  "seed": 6308947778786201569,
+  "task_type": "setpoint_delta",
+  "difficulty": 3,
+  "knobs": {
+    "tilt": 0.31,
+    "rotation": 0.25,
+    "glare": 0.35,
+    "blur": 0.28,
+    "low_light": 0.28,
+    "noise": 0.16,
+    "jpeg": 0.18,
+    "occlusion": 0.28,
+    "dirt": 0.22,
+    "low_resolution": 0.28,
+    "distractor": 0.45
+  },
+  "image_path": "gf-00238/image.png",
+  "image_sha256": "68ab39e6e891047173136be332a36f645fcb9731e0bbdeac188abd7f13bf9843",
+  "question": "In °C, what is the main reading minus the orange setpoint? Use a positive value above the marker and a negative value below it. Use the thick dark needle. Reply with ANSWER: <value>, using a number.",
+  "answer": -20.0,
+  "tolerance": 4.0,
+  "unit": "°C",
+  "full_scale": 160.0,
+  "answer_explanation": "Needle 20 minus setpoint 40, in °C.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 303.5,
+        "angle_error_deg": 0.25,
+        "final_angle_error_deg": 0.25,
+        "final_contrast": 36.0,
+        "min_tick_spacing_px": 19.27,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 296206564,
+        "vmin": -40.0,
+        "vmax": 120.0,
+        "major_step": 40.0,
+        "minor_divisions": 5,
+        "unit": "°C",
+        "label": "TEMPERATURE",
+        "sweep_deg": 270,
+        "clockwise": false,
+        "red_zone_from": 40.0,
+        "setpoint": 40.0,
+        "maxhold_pointer": 48.8,
+        "needle_value": 20.0,
+        "face_style": "white",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}

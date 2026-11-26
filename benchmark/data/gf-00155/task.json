@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00155",
+  "seed": 465401655622800681,
+  "task_type": "unit_convert",
+  "difficulty": 5,
+  "knobs": {
+    "tilt": 0.79,
+    "rotation": 0.62,
+    "glare": 0.73,
+    "blur": 0.57,
+    "low_light": 0.58,
+    "noise": 0.39,
+    "jpeg": 0.47,
+    "occlusion": 0.7,
+    "dirt": 0.6,
+    "low_resolution": 0.6,
+    "distractor": 0.95
+  },
+  "image_path": "gf-00155/image.png",
+  "image_sha256": "f18ae8df4d838002e1b8f7229bf983f015c3689db569e62ba3e25f9155df4be1",
+  "question": "Report the main needle reading in kPa. Use the thick dark needle. Reply with ANSWER: <value>, using a number.",
+  "answer": 744.6337560000001,
+  "tolerance": 27.579028,
+  "unit": "kPa",
+  "full_scale": 1103.16112,
+  "answer_explanation": "Multiply 108 psi by 6.89476 kPa per psi.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 317.0,
+        "angle_error_deg": 0.25,
+        "final_angle_error_deg": 1.25,
+        "final_contrast": 33.8,
+        "min_tick_spacing_px": 12.35,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 1509780721,
+        "vmin": 0.0,
+        "vmax": 160.0,
+        "major_step": 40.0,
+        "minor_divisions": 5,
+        "unit": "psi",
+        "label": "PRESSURE",
+        "sweep_deg": 270,
+        "clockwise": true,
+        "red_zone_from": 120.0,
+        "setpoint": null,
+        "maxhold_pointer": 79.2,
+        "needle_value": 108.0,
+        "face_style": "silver",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}

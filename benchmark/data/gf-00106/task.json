@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00106",
+  "seed": 5303434390688563666,
+  "task_type": "setpoint_delta",
+  "difficulty": 1,
+  "knobs": {
+    "tilt": 0.0,
+    "rotation": 0.0,
+    "glare": 0.0,
+    "blur": 0.0,
+    "low_light": 0.0,
+    "noise": 0.0,
+    "jpeg": 0.0,
+    "occlusion": 0.0,
+    "dirt": 0.0,
+    "low_resolution": 0.0,
+    "distractor": 0.0
+  },
+  "image_path": "gf-00106/image.png",
+  "image_sha256": "61e1b9578c50c7c55bf6233b8e4b17cee5ef7cf984dd1d7fb0a04488cab314f6",
+  "question": "In psi, what is the main reading minus the orange setpoint? Use a positive value above the marker and a negative value below it. Use the thick dark needle. Reply with ANSWER: <value>, using a number.",
+  "answer": -40.0,
+  "tolerance": 4.0,
+  "unit": "psi",
+  "full_scale": 160.0,
+  "answer_explanation": "Needle 80 minus setpoint 120, in psi.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 270.0,
+        "angle_error_deg": 0.0,
+        "final_angle_error_deg": 0.0,
+        "final_contrast": 171.1,
+        "min_tick_spacing_px": 26.1,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 3216929198,
+        "vmin": 0.0,
+        "vmax": 160.0,
+        "major_step": 40.0,
+        "minor_divisions": 5,
+        "unit": "psi",
+        "label": "PRESSURE",
+        "sweep_deg": 270,
+        "clockwise": true,
+        "red_zone_from": 80.0,
+        "setpoint": 120.0,
+        "maxhold_pointer": null,
+        "needle_value": 80.0,
+        "face_style": "silver",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}

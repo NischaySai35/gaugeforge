@@ -1,5 +1,7 @@
-# Use any image-capable model available to your account/server.
+# Default model names used when a provider is given without a model.
+# Local Ollama models need no key: --models ollama:qwen3.5:9b,ollama:cosmos-reason2:8b
 models:
+  ollama: qwen3.5:9b
   openai: gpt-4.1-mini
   gemini: gemini-2.5-flash
   anthropic: claude-sonnet-4-6

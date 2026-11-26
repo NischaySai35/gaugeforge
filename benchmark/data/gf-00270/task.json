@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00270",
+  "seed": 1741194138864107325,
+  "task_type": "display_mismatch",
+  "difficulty": 5,
+  "knobs": {
+    "tilt": 0.79,
+    "rotation": 0.62,
+    "glare": 0.73,
+    "blur": 0.57,
+    "low_light": 0.58,
+    "noise": 0.39,
+    "jpeg": 0.47,
+    "occlusion": 0.7,
+    "dirt": 0.6,
+    "low_resolution": 0.6,
+    "distractor": 0.95
+  },
+  "image_path": "gf-00270/image.png",
+  "image_sha256": "2883bf967915d296b8d3336f2c361298541afafcebae8590601e33728c9adee4",
+  "question": "Does the digital display agree with the main needle within one minor tick (inclusive)? Use the thick dark needle. Reply with ANSWER: <value>, using YES or NO.",
+  "answer": false,
+  "tolerance": 0.0,
+  "unit": null,
+  "full_scale": null,
+  "answer_explanation": "The digital reading is 3.4 and the needle is 2.4 bar. The absolute difference is 1 against a 0.4 minor tick interval.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 223.5,
+        "angle_error_deg": 0.3,
+        "final_angle_error_deg": 0.8,
+        "final_contrast": 44.93,
+        "min_tick_spacing_px": 6.59,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 3542109432,
+        "vmin": 0.0,
+        "vmax": 10.0,
+        "major_step": 2.0,
+        "minor_divisions": 5,
+        "unit": "bar",
+        "label": "PRESSURE",
+        "sweep_deg": 180,
+        "clockwise": true,
+        "red_zone_from": 6.0,
+        "setpoint": null,
+        "maxhold_pointer": 4.2,
+        "needle_value": 2.4,
+        "face_style": "silver",
+        "has_digital_display": true,
+        "digital_value": 3.4
+      }
+    ],
+    "columns": 1
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "task_id": "gf-00160",
+  "seed": 2907069469305314475,
+  "task_type": "setpoint_delta",
+  "difficulty": 5,
+  "knobs": {
+    "tilt": 0.79,
+    "rotation": 0.62,
+    "glare": 0.73,
+    "blur": 0.57,
+    "low_light": 0.58,
+    "noise": 0.39,
+    "jpeg": 0.47,
+    "occlusion": 0.7,
+    "dirt": 0.6,
+    "low_resolution": 0.6,
+    "distractor": 0.95
+  },
+  "image_path": "gf-00160/image.png",
+  "image_sha256": "ad6ea8c98a5d0712f5028c7c2491c90f195ecdd25c73c773fd9e2146041e45b5",
+  "question": "In kPa, what is the main reading minus the orange setpoint? Use a positive value above the marker and a negative value below it. Use the thick dark needle. Reply with ANSWER: <value>, using a number.",
+  "answer": -10.0,
+  "tolerance": 5.0,
+  "unit": "kPa",
+  "full_scale": 250.0,
+  "answer_explanation": "Needle 190 minus setpoint 200, in kPa.",
+  "validation": {
+    "passed": true,
+    "issues": [],
+    "gauges": [
+      {
+        "gauge": "G1",
+        "opencv_angle": 316.5,
+        "angle_error_deg": 0.3,
+        "final_angle_error_deg": 1.8,
+        "final_contrast": 40.0,
+        "min_tick_spacing_px": 6.6,
+        "needle_tip_visible": true
+      }
+    ]
+  },
+  "generator_version": "0.1.0",
+  "panel": {
+    "gauges": [
+      {
+        "seed": 2016073482,
+        "vmin": 0.0,
+        "vmax": 250.0,
+        "major_step": 50.0,
+        "minor_divisions": 5,
+        "unit": "kPa",
+        "label": "PRESSURE",
+        "sweep_deg": 180,
+        "clockwise": true,
+        "red_zone_from": 200.0,
+        "setpoint": 200.0,
+        "maxhold_pointer": 145.0,
+        "needle_value": 190.0,
+        "face_style": "silver",
+        "has_digital_display": false,
+        "digital_value": null
+      }
+    ],
+    "columns": 1
+  }
+}

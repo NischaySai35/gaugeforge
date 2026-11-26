@@ -13,6 +13,7 @@ from .models.anthropic_adapter import AnthropicAdapter
 from .models.base import ModelAdapter, Response
 from .models.gemini_adapter import GeminiAdapter
 from .models.mock import MOCKS, MockAdapter
+from .models.ollama_adapter import OllamaAdapter
 from .models.openai_adapter import OpenAIAdapter
 from .package import load_dataset, write_json
 from .scorer import score
@@ -34,6 +35,10 @@ def adapter_for(identifier: str, config: dict) -> ModelAdapter | str:
     model = model or config.get("models", {}).get(provider)
     if provider == "mock":
         return MockAdapter(model or MOCKS[0])
+    if provider == "ollama":
+        if not model:
+            raise ValueError("Specify a local model as ollama:<model>, for example ollama:qwen3.5:9b")
+        return OllamaAdapter(model)
     if provider == "open":
         endpoint = os.getenv("OPEN_VLM_BASE_URL")
         if not endpoint:
@@ -85,13 +90,18 @@ def _save_response(path: Path, response: Response):
 
 
 async def run(dataset: Path, output: Path, identifiers: list[str], config: dict,
-              concurrency: int = 4, limit: int | None = None, cache: Path = Path("outputs/cache")) -> dict:
+              concurrency: int = 4, limit: int | None = None, cache: Path = Path("outputs/cache"),
+              extra: list[ModelAdapter] | None = None, task_ids: set[str] | None = None) -> dict:
     if concurrency < 1 or (limit is not None and limit < 1):
         raise ValueError("Concurrency and limit must be positive")
     dataset, output, cache = dataset.resolve(), output.resolve(), cache.resolve()
     if output.exists():
         raise ValueError(f"Run already exists at {output}")
     manifest, tasks = load_dataset(dataset, limit)
+    if task_ids is not None:
+        tasks = [task for task in tasks if task.task_id in task_ids]
+        if not tasks:
+            raise ValueError("None of the requested task IDs are in this dataset")
     for task in tasks:
         png = (dataset / task.image_path).read_bytes()
         if hashlib.sha256(png).hexdigest() != task.image_sha256:
@@ -152,6 +162,8 @@ async def run(dataset: Path, output: Path, identifiers: list[str], config: dict,
                 adapters[adapter.model_id] = adapter
             else:
                 await adapter.close()
+        for adapter in extra or []:
+            adapters[adapter.model_id] = adapter
         if not adapters:
             return {"rows": [], "skipped": skipped, "output": None}
         rows = await asyncio.gather(*(one(adapter, task) for adapter in adapters.values() for task in tasks))

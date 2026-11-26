@@ -5,6 +5,7 @@ from pathlib import Path
 import typer
 
 from . import __version__
+from .blind import ReplayAdapter, export_blind, read_replies
 from .evaluate import run, settings
 from .package import audit, generate
 from .report import write_report
@@ -110,6 +111,37 @@ def evaluate_command(dataset: Path, models: str = "mock:all", limit: int | None 
             typer.echo(f"    Provider errors {metrics['provider_errors']}/{metrics['tasks']}", err=True)
     if all(row["provider_error"] for row in result["rows"]):
         raise typer.Exit(1)
+
+
+@app.command("blind")
+def blind_command(dataset: Path, n: int = typer.Option(120, min=1), seed: int = typer.Option(0, min=0),
+                  out: Path = Path("outputs/blind")):
+    """Export a stratified answer sheet with images and questions only, no reference key."""
+    try:
+        rows = export_blind(dataset, out, n, seed)
+    except (OSError, ValueError) as exc:
+        _fail(exc)
+    typer.echo(f"Wrote {len(rows)} blind questions to {out.resolve() / 'questions.jsonl'}")
+
+
+@app.command("import-replies")
+def import_replies_command(dataset: Path, replies: Path, model: str = typer.Option(..., help="e.g. claude-code:claude-opus-5-5"),
+                           out: Path | None = None):
+    """Score replies recorded outside the CLI (for example by a chat assistant) like any other model."""
+    out = out or Path("outputs") / f"{dataset.name}-{model.replace(':', '_')}"
+    try:
+        recorded = read_replies(replies)
+        result = asyncio.run(run(dataset, out, [], {}, extra=[ReplayAdapter(model, recorded)],
+                                 task_ids=set(recorded), cache=out.parent / ".replay-cache"))
+        if len(result["rows"]) != len(recorded):
+            raise ValueError("Some reply task IDs are not in the dataset")
+        summary = write_report(out)
+    except (OSError, ValueError, KeyError) as exc:
+        _fail(exc)
+    metrics = summary[model]["overall"]
+    typer.echo(f"Scored {len(result['rows'])} replies from {model} · accuracy {metrics['accuracy']:.1%} · "
+               f"safety misses {metrics['safety_misses']}/{metrics['red_tasks']}")
+    typer.echo(f"Report saved to {out.resolve() / 'report.md'}")
 
 
 @app.command("report")
